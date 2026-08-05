@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pixel Party</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <section id="home" class="screen active" aria-labelledby="home-title">
+      <div class="menu-shell">
+        <div class="progress-card" aria-live="polite">
+          <span>Points: <strong data-points>0</strong></span>
+          <span>Level: <strong data-level>1</strong></span>
+        </div>
+        <p class="eyebrow">Fast games for short breaks</p>
+        <h1 id="home-title">Pixel Party</h1>
+        <p class="intro">Pick a game, play instantly, pause whenever class life calls.</p>
+        <div class="game-menu" aria-label="Game menu">
+          <button class="game-button" data-screen="ticTacToe">
+            <span>Tic-Tac-Toe</span>
+            <small>Beat the board AI</small>
+          </button>
+          <button class="game-button" data-screen="breaker">
+            <span>Block Breaker</span>
+            <small>Bounce, clear, repeat</small>
+          </button>
+          <button class="game-button" data-screen="twenty48">
+            <span>2048</span>
+            <small>Merge to the magic tile</small>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="ticTacToe" class="screen game-screen" aria-labelledby="ttt-title">
+      <header class="game-header">
+        <button class="icon-button back-button" data-screen="home" aria-label="Back to menu">&larr;</button>
+        <div>
+          <p class="eyebrow">Quick duel</p>
+          <h2 id="ttt-title">Tic-Tac-Toe</h2>
+        </div>
+        <div class="header-actions">
+          <div class="progress-pill" aria-live="polite">
+            <span>Points: <strong data-points>0</strong></span>
+            <span>Level: <strong data-level>1</strong></span>
+          </div>
+          <button id="ttt-reset" class="utility-button">Reset</button>
+        </div>
+      </header>
+      <p id="ttt-status" class="status">Your turn.</p>
+      <div id="ttt-board" class="ttt-board" aria-label="Tic-Tac-Toe board"></div>
+    </section>
+
+    <section id="breaker" class="screen game-screen" aria-labelledby="breaker-title">
+      <header class="game-header">
+        <button class="icon-button back-button" data-screen="home" aria-label="Back to menu">&larr;</button>
+        <div>
+          <p class="eyebrow">Arcade bounce</p>
+          <h2 id="breaker-title">Block Breaker</h2>
+        </div>
+        <div class="header-actions">
+          <div class="progress-pill" aria-live="polite">
+            <span>Points: <strong data-points>0</strong></span>
+            <span>Level: <strong data-level>1</strong></span>
+          </div>
+          <button id="breaker-pause" class="utility-button">Pause</button>
+          <button id="breaker-reset" class="utility-button">Reset</button>
+        </div>
+      </header>
+      <div class="score-row">
+        <span>Score: <strong id="breaker-score">0</strong></span>
+        <span>Lives: <strong id="breaker-lives">3</strong></span>
+      </div>
+      <canvas id="breaker-canvas" width="720" height="460" aria-label="Block breaker game"></canvas>
+      <p class="hint">Move with mouse, touch, or arrow keys.</p>
+    </section>
+
+    <section id="twenty48" class="screen game-screen" aria-labelledby="twenty48-title">
+      <header class="game-header">
+        <button class="icon-button back-button" data-screen="home" aria-label="Back to menu">&larr;</button>
+        <div>
+          <p class="eyebrow">Number sprint</p>
+          <h2 id="twenty48-title">2048</h2>
+        </div>
+        <div class="header-actions">
+          <div class="progress-pill" aria-live="polite">
+            <span>Points: <strong data-points>0</strong></span>
+            <span>Level: <strong data-level>1</strong></span>
+          </div>
+          <button id="twenty48-pause" class="utility-button">Pause</button>
+          <button id="twenty48-reset" class="utility-button">Reset</button>
+        </div>
+      </header>
+      <div class="score-row">
+        <span>Score: <strong id="twenty48-score">0</strong></span>
+        <span id="twenty48-status">Use arrow keys or swipe.</span>
+      </div>
+      <div id="twenty48-board" class="board-2048" aria-label="2048 board"></div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
